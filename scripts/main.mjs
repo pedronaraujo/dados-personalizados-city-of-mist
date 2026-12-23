@@ -3,6 +3,8 @@
 import { MODULE_ID, SYSTEMS, KITS, FACES, COLORSET, look } from "./sets.mjs";
 import { prepareMaterial, injectShader, onSpawn } from "./shader.mjs";
 import { correntes } from "./fenrir.mjs";
+import { vestir } from "./casca.mjs";
+import { PECAS } from "./pecas.mjs";
 import { rodar, limparEfeitos, carregarImagem } from "./palco.mjs";
 import { DistribuirDados, applyKit, removeKit } from "./app.mjs";
 
@@ -59,10 +61,10 @@ function nascer(dado, sys) {
   onSpawn(dado);
   // Os efeitos especiais do servidor e do jogador não entram nos dados dos conjuntos.
   if (Array.isArray(dado?.specialEffects)) dado.specialEffects = [];
-  if (!sys.correntes || dado?.material?.userData?.drcFaces !== 6) return;
+  if (!(sys.correntes || sys.casca) || dado?.material?.userData?.drcFaces !== 6) return;
   try {
     for (const o of dado.children.filter((o) => o.comCorrente)) dado.remove(o);
-    correntes(dado, 1, true).un.uNasce.value = game.dice3d.uniforms.time.value;
+    (sys.casca ? vestir(dado, sys.fx, PECAS[sys.fx]) : correntes(dado, 1, true)).un.uNasce.value = game.dice3d.uniforms.time.value;
   } catch (err) { console.error(`${MODULE_ID} | correntes`, err); }
 }
 
