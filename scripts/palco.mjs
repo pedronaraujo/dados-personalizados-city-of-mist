@@ -3,7 +3,12 @@
 import { kitFrom } from "./three.mjs";
 import { ownMaterial, newCrit } from "./shader.mjs";
 import * as fenrir from "./fenrir.mjs";
-import { criarRasgo, DUR_RASGO } from "./rasgo.mjs";
+import { criarTela } from "./tela.mjs";
+import { FS_RASGO, DUR_RASGO } from "./rasgo.mjs";
+import { FS_CORRENTES, DUR_CORRENTES } from "./correntes-tela.mjs";
+
+/** Animações de tela cheia por resultado. */
+const TELAS = { critico: { fs: FS_RASGO, dur: DUR_RASGO }, azar: { fs: FS_CORRENTES, dur: DUR_CORRENTES } };
 
 const ATIVOS = new Set();
 /** Limpa o que os efeitos deixaram na mesa (chamado quando começa outra rolagem). */
@@ -40,14 +45,15 @@ function segurarDados() {
 }
 
 /**
- * Anima um resultado. tipo: "sucesso", "falha" ou "critico"; logos e mythos: os dois d6 na cena.
+ * Anima um resultado. tipo: "sucesso", "falha", "critico" (6 e 6) ou "azar" (1 e 1); logos e mythos: os dois d6 na cena.
  * Devolve a função que desfaz tudo.
  */
 export async function rodar(tipo, logos, mythos, { imagem, telaCheia = true } = {}) {
   const box = game.dice3d?.box, scene = box?.diceScene?.scene, camera = box?.diceScene?.camera;
   if (!scene || !camera || !logos?.parent || !mythos?.parent) return null;
   const soltarDados = segurarDados();
-  const img = tipo === "falha" ? null : await carregarImagem(imagem).catch((err) => { console.error(err); return null; });
+  const presos = tipo === "falha" || tipo === "azar";
+  const img = presos ? null : await carregarImagem(imagem).catch((err) => { console.error(err); return null; });
   if (!logos.parent || !mythos.parent || (tipo === "sucesso" && !img)) { soltarDados(true); return null; }
 
   const K = kitFrom(mythos), agora = () => game.dice3d.uniforms.time.value, t0 = agora();
@@ -77,8 +83,8 @@ export async function rodar(tipo, logos, mythos, { imagem, telaCheia = true } = 
     cx.lado = (longe > 0 ? dir : esq) >= 4.6 ? longe : (dir >= esq ? 1 : -1);
     if (p.y > .30) cx.inclina = -.60;                    // perto do topo da tela, ele salta para baixo
   }
-  if (tipo !== "critico") cx.tr = por(fenrir.tranco(mythos));
-  if (tipo === "falha") {
+  if (!TELAS[tipo]) cx.tr = por(fenrir.tranco(mythos));
+  if (presos) {
     cx.c1 = por(fenrir.cinta(mythos)); cx.c2 = por(fenrir.cinta(mythos));
     cx.c1.un.uAlto.value = .24; cx.c1.un.uIncl.value = .10; cx.c2.un.uAlto.value = -.16; cx.c2.un.uIncl.value = -.12; cx.c2.un.uFase.value = 2;
     lo.el = fenrir.correntes(logos, 0, false); lo.el.visible = false;
@@ -103,7 +109,7 @@ export async function rodar(tipo, logos, mythos, { imagem, telaCheia = true } = 
   };
   const plano = (o, p, lado = 1) => { o.quaternion.copy(camQ); o.scale.set(S * o.raio * lado, S * o.raio, S * o.raio); o.position.copy(p); o.visible = true; };
 
-  const dur = tipo === "critico" ? DUR_RASGO : fenrir.DUR[tipo];
+  const dur = TELAS[tipo]?.dur ?? fenrir.DUR[tipo];
   let fim = false, pronto = false, parar = null;
 
   function quadro() {
@@ -112,12 +118,12 @@ export async function rodar(tipo, logos, mythos, { imagem, telaCheia = true } = 
     const e = agora() - t0;
     if (pronto) return;
     fenrir[tipo](cx, e);
-    if (tipo === "falha") {
+    if (presos) {
       const j = cx.junta, g = Math.min(1, Math.max(0, cx.giro));
       colocar(logos, LP.clone().lerp(LF, j), LQ.clone().slerp(LQF, g)); colocar(mythos, MP.clone().lerp(MF, j), MQ.clone().slerp(MQF, g));
       const a = mythos.getWorldPosition(new K.Vec3()), b = logos.getWorldPosition(new K.Vec3());
       for (const c of [cx.c1, cx.c2]) { c.un.uA.value.copy(a); c.un.uB.value.copy(b); c.un.uS.value = S; }
-      plano(cx.tr, a.lerp(b, .5));
+      if (cx.tr) plano(cx.tr, a.lerp(b, .5));
     } else if (tipo === "sucesso") {
       colocar(mythos, MP.clone().add(new K.Vec3(my.sx * S * 8, 0, my.sz * S * 8)), MQ);
       antes.forEach(([o, , , s], i) => o.scale.copy(s).multiplyScalar(i ? my.k : lo.k));
@@ -132,7 +138,7 @@ export async function rodar(tipo, logos, mythos, { imagem, telaCheia = true } = 
   function encerrar() {
     pronto = true;
     if (cx.fen) cx.fen.visible = false; if (cx.tr) cx.tr.visible = false;
-    if (tipo !== "falha") my.el.visible = false;
+    if (!presos) my.el.visible = false;
     fecharTela(); soltarDados(true);
   }
 
@@ -141,7 +147,7 @@ export async function rodar(tipo, logos, mythos, { imagem, telaCheia = true } = 
   const telaDados = box.renderer?.domElement;
   function abrirTela() {
     const k = Math.min(1, 1080 / window.innerHeight), W = Math.round(window.innerWidth * k), H = Math.round(window.innerHeight * k);
-    rasgo = criarRasgo(W, H, img);
+    rasgo = criarTela(TELAS[tipo].fs, W, H, img);
     if (!rasgo) return;
     camada = rasgo.canvas; camada.id = "com-rasgo";
     // Por cima do mapa e dos dados, por baixo da interface do Foundry.
@@ -196,7 +202,7 @@ export async function rodar(tipo, logos, mythos, { imagem, telaCheia = true } = 
   }
 
   ATIVOS.add(desfazer);
-  if (tipo === "critico" && telaCheia && img) abrirTela();
+  if (TELAS[tipo] && telaCheia && (img || presos)) abrirTela();
   try { quadro(); } catch (err) { desfazer(); throw err; }
   parar = aCadaQuadro(() => { try { quadro(); } catch (err) { console.error("Dados de City of Mist | efeito", err); desfazer(); } });
   return desfazer;

@@ -4,7 +4,7 @@ import { GLSL } from "./glsl.mjs";
 import { LOBO } from "./fenrir.mjs";
 const RUIDO = GLSL.lib.slice(0, GLSL.lib.indexOf("// Estúdio"));
 export const DUR_RASGO = 6.4;
-const FS = /* glsl */`#version 300 es
+export const FS_RASGO = /* glsl */`#version 300 es
 precision highp float; in vec2 vUv; out vec4 sai; uniform sampler2D uCena, uLobo; uniform float e, uAsp, uTransp;
 #define texture2D texture
 float t;
@@ -51,12 +51,3 @@ c=max(c,0.);c=mix(c,.6+.4*(1.-exp(-(c-.6)/.4)),step(.6,c));vec3 fim=sqrt(c);
 float ent=1.-smoothstep(6.0,6.4,e);float en2=min(smoothstep(0.,.1,e),ent);
 if(uTransp>.5){float papel=(vaz<.5&&rr>.002&&borda<en)?1.:0.;float al=max(max(vaz,papel),max(ms,max(esc*.45,max(fim.r,max(fim.g,fim.b)))));al=clamp(al,0.,1.)*en2;sai=vec4(min(fim*en2,vec3(al)),al);}
 else sai=vec4(mix(texture(uCena,vUv).rgb,fim,en2),1.);}`;
-export function criarRasgo(w, h, imagemLobo, transparente = false) {
-  const cv = document.createElement("canvas"); cv.width = w; cv.height = h; const g = cv.getContext("webgl2", { preserveDrawingBuffer: true, alpha: true, premultipliedAlpha: true });
-  if (!g) return null;
-  const sh = (tp, s) => { const o = g.createShader(tp); g.shaderSource(o, s); g.compileShader(o); if (!g.getShaderParameter(o, g.COMPILE_STATUS)) console.error("rasgo", g.getShaderInfoLog(o)); return o; };
-  const P = g.createProgram(); g.attachShader(P, sh(g.VERTEX_SHADER, "#version 300 es\nout vec2 vUv;void main(){vec2 p=vec2(gl_VertexID%2,gl_VertexID/2)*2.;vUv=p;gl_Position=vec4(p*2.-1.,0.,1.);}")); g.attachShader(P, sh(g.FRAGMENT_SHADER, FS)); g.linkProgram(P); g.useProgram(P);
-  const tex = (un, img, mip) => { const T = g.createTexture(); g.activeTexture(g.TEXTURE0 + un); g.bindTexture(g.TEXTURE_2D, T); g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL, true); if (img) g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, img); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE); if (mip) g.generateMipmap(g.TEXTURE_2D); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, mip ? g.LINEAR_MIPMAP_LINEAR : g.LINEAR); return T; };
-  tex(1, imagemLobo, true); tex(0); const L = (n) => g.getUniformLocation(P, n); g.uniform1i(L("uCena"), 0); g.uniform1i(L("uLobo"), 1); g.uniform1f(L("uAsp"), w / h); let transp = transparente;
-  return { canvas: cv, get transparente() { return transp; }, set transparente(v) { transp = v; }, soltar() { g.getExtension("WEBGL_lose_context")?.loseContext(); cv.remove(); }, desenhar(e, cena) { g.uniform1f(L("uTransp"), transp ? 1 : 0); g.activeTexture(g.TEXTURE0); if (cena && !transp) g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, cena); g.uniform1f(L("e"), e); g.viewport(0, 0, w, h); g.drawArrays(g.TRIANGLES, 0, 3); } };
-}

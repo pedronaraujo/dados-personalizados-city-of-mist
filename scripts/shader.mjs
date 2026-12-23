@@ -6,6 +6,7 @@
 // alfa do atlas.
 
 import { GLSL } from "./glsl.mjs";
+import { DIORAMAS } from "./dioramas.mjs";
 import { FX_STYLE, SHAPE_RADIUS } from "./sets.mjs";
 
 /** Vetor mínimo aceito pelos uniforms do three.js (x, y, z e toArray). */
@@ -56,6 +57,7 @@ vec3 drcOrig = transformed;
 
 /** Efeitos que têm funções próprias além da base comum. */
 const LIBS = { kombi: "kombiLib", fenrir: "fenrirLib" };
+for (const [fx, d] of Object.entries(DIORAMAS)) { GLSL[fx] = d.body; GLSL[LIBS[fx] = `${fx}Lib`] = d.lib; }
 
 function fragPars(fx) {
   let s = `

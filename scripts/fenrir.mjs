@@ -3,6 +3,7 @@
 import { GLSL } from "./glsl.mjs";
 import { kitFrom, planeGeo, shaderMat } from "./three.mjs";
 import { ownMaterial, boostMesh } from "./shader.mjs";
+import { COBERTA } from "./correntes-tela.mjs";
 
 const u = (value) => ({ value });
 export const cl = (x) => Math.min(1, Math.max(0, x));
@@ -209,6 +210,12 @@ export function falha(cx, e) {
   tr.un.uE.value = q; tr.un.uCor.value.x = 1; tr.un.uCor.value.y = .62; tr.un.uCor.value.z = .22;
   for (const o of [my.el, lo.el, c1, c2]) o.un.uVerde.value = 1 - .75 * ease(q / .8);
   const b = q > 0 ? Math.exp(-q * 9) * Math.sin(q * 30) * .06 : 0; cx.junta = ap - b; cx.giro = ap;
+}
+/** 1 e 1: a corrente do dado se agita; quando a tela está coberta, os dois já aparecem presos. */
+export function azar(cx, e) {
+  if (e >= COBERTA) return falha(cx, 3.6);
+  cx.my.el.un.uTreme.value = ease(e / .6) * 1.5; cx.junta = cx.giro = 0;
+  cx.c1.visible = cx.c2.visible = cx.lo.el.visible = false;
 }
 /** 6 e 6: antes do rasgo as correntes esquentam e arrebentam. */
 export const GARRA = 1.05;

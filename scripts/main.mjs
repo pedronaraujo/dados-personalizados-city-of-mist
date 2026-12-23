@@ -49,7 +49,7 @@ export async function registrar(dice3d) {
     dice3d.addSystem(s, "default");
     for (const [type, faces] of Object.entries(FACES)) {
       const sp = sys.special[type] ?? {};
-      dice3d.addDicePreset({ type, system: sys.id, colorset: COLORSET, labels: faces.map((f) => `${RAIZ}assets/labels/${sys.labels}/${sp[f] ?? (PASTA[type] ?? "") + f}.webp`) });
+      dice3d.addDicePreset({ type, system: sys.id, colorset: COLORSET, labels: faces.map((f) => `${RAIZ}assets/labels/${type === "d6" && sys.d6 ? sys.d6 : sys.labels}/${sp[f] ?? (PASTA[type] ?? "") + f}.webp`) });
     }
   }
   carregarImagem(LOBO).catch(() => {});
@@ -114,9 +114,10 @@ export function totalDoTeste(msg, roll) {
   if (Number.isFinite(n)) return n;
   return roll.total + (roll.options?.modifiers ?? []).filter((m) => !m.strikeout).reduce((s, m) => s + (Number(m.amount) || 0), 0);
 }
-/** "critico" (6 e 6), "sucesso" (10+), "falha" (6 ou menos) ou nulo (7 a 9). */
+/** "critico" (6 e 6), "azar" (1 e 1), "sucesso" (10+), "falha" (6 ou menos) ou nulo (7 a 9). */
 export function resultado(dados, total) {
   if (dados[0] === 6 && dados[1] === 6) return "critico";
+  if (dados[0] === 1 && dados[1] === 1) return "azar";
   return total >= 10 ? "sucesso" : total <= 6 ? "falha" : null;
 }
 
@@ -128,7 +129,7 @@ function achar(sistema, numero) {
 }
 
 async function animar(kit, tipo, dados) {
-  if (!tipo || !pref("efeitos")) return;
+  if (!tipo || !kit.sons || !pref("efeitos")) return;
   const logos = achar(kit.logos, dados[0]), mythos = achar(kit.mythos, dados[1]);
   if (!logos || !mythos) return;
   limparEfeitos();
@@ -151,7 +152,7 @@ Hooks.on("diceSoNiceRollComplete", (messageId) => {
 
 /** Joga o conjunto só para quem pediu, já com o resultado escolhido. */
 export async function previa(kitId, tipo) {
-  const kit = KITS[kitId], dados = { sucesso: [5, 6], falha: [1, 3], critico: [6, 6] }[tipo] ?? [4, 3];
+  const kit = KITS[kitId], dados = { sucesso: [5, 6], falha: [1, 3], critico: [6, 6], azar: [1, 1] }[tipo] ?? [4, 3];
   if (!game.dice3d) return ui.notifications.warn(game.i18n.localize("COMDADOS.notify.noDsn"));
   const roll = await new Roll("1d6 + 1d6").evaluate();
   roll.dice.forEach((d, i) => { d.results[0].result = dados[i]; d.options.appearance = look(i ? kit.mythos : kit.logos); });
