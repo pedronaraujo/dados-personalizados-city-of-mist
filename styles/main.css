@@ -1,0 +1,20 @@
+.com-dice-app .window-content { padding: 0; }
+.com-dice-app .com-body { padding: 0.75rem 1rem 1rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.com-dice-app .com-intro, .com-dice-app .com-note { margin: 0; font-size: 0.9em; opacity: 0.85; }
+.com-dice-app .com-kits { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.com-dice-app .com-users { width: 100%; border-collapse: collapse; margin: 0; }
+.com-dice-app .com-users th { text-align: left; font-size: 0.8em; text-transform: uppercase; opacity: 0.7; }
+.com-dice-app .com-users td { padding: 0.3rem 0.25rem; vertical-align: middle; }
+.com-dice-app .com-user { display: flex; align-items: center; gap: 0.5rem; }
+.com-dice-app .com-user img { width: 32px; height: 32px; border-radius: 50%; border: 2px solid; object-fit: cover; }
+.com-dice-app .com-user span { display: flex; flex-direction: column; }
+.com-dice-app .com-user small { opacity: 0.65; }
+.com-dice-app tr:not(.online) .com-user { opacity: 0.6; }
+.com-dice-app select { width: 100%; }
+.com-dice-app .com-users td:last-child { white-space: nowrap; width: 1%; }
+.com-dice-app .com-users .com-remove, .com-dice-app .com-users .com-reapply { display: inline-flex; align-items: center; justify-content: center; width: 2rem; }
+.com-dice-app .com-kit { flex: 1 1 100%; border: 1px solid rgba(255,255,255,.25); border-radius: 6px; padding: 0.6rem 0.7rem; color: #fff; text-shadow: 0 1px 2px #000; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+.com-dice-app .com-kit strong { flex: 1 1 10rem; }
+.com-dice-app .com-previas { display: flex; gap: 0.4rem; }
+.com-dice-app .com-previas button { background: rgba(0,0,0,.45); color: #fff; border: 1px solid rgba(255,255,255,.3); width: auto; }
+.com-dice-app .com-kit-fenrir { background: linear-gradient(110deg, #6b3b06, #c98a14 38%, #0b2b2c 62%, #0f8f82); }

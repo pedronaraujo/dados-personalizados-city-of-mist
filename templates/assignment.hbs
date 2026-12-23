@@ -1,0 +1,44 @@
+<section class="com-body">
+  <p class="com-intro">{{localize "COMDADOS.app.intro"}}</p>
+  <div class="com-kits">
+    {{#each kits}}
+    <div class="com-kit com-kit-{{id}}">
+      <strong>{{label}}</strong>
+      <div class="com-previas">
+        <button type="button" data-action="preview" data-kit="{{id}}" data-tipo="sucesso">{{localize "COMDADOS.app.sucesso"}}</button>
+        <button type="button" data-action="preview" data-kit="{{id}}" data-tipo="falha">{{localize "COMDADOS.app.falha"}}</button>
+        <button type="button" data-action="preview" data-kit="{{id}}" data-tipo="critico">{{localize "COMDADOS.app.critico"}}</button>
+      </div>
+    </div>
+    {{/each}}
+  </div>
+  <table class="com-users">
+    <thead><tr><th>{{localize "COMDADOS.app.user"}}</th><th>{{localize "COMDADOS.app.set"}}</th><th></th></tr></thead>
+    <tbody>
+      {{#each users}}
+      <tr class="{{#if active}}online{{/if}}">
+        <td class="com-user">
+          <img src="{{avatar}}" alt="" style="border-color: {{color}}">
+          <span><strong>{{name}}</strong><small>{{role}}</small></span>
+        </td>
+        <td>
+          <select data-user="{{id}}">
+            <option value="">{{localize "COMDADOS.app.none"}}</option>
+            {{#each options}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+          </select>
+        </td>
+        <td>
+          {{#if current}}
+          <button type="button" class="com-reapply" data-action="reapply" data-user="{{id}}" data-tooltip="{{localize 'COMDADOS.app.reapply'}}"><i class="fa-solid fa-arrows-rotate"></i></button>
+          <button type="button" class="com-remove" data-action="remove" data-user="{{id}}" data-tooltip="{{localize 'COMDADOS.app.remove'}}"><i class="fa-solid fa-rotate-left"></i></button>
+          {{/if}}
+        </td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+  {{#if anyKit}}
+  <button type="button" class="com-reapply-all" data-action="reapply"><i class="fa-solid fa-arrows-rotate"></i> {{localize "COMDADOS.app.reapplyAll"}}</button>
+  {{/if}}
+  <p class="com-note">{{localize "COMDADOS.app.note"}}</p>
+</section>

@@ -1,0 +1,48 @@
+{
+  "id": "dados-personalizados-city-of-mist",
+  "title": "Dados Personalizados de City of Mist",
+  "version": "1.0.0",
+  "description": "Conjuntos de dados animados de Logos e Mythos para o Dice So Nice, com efeitos de sucesso, falha e 6 e 6, e uma janela para o mestre distribuir os conjuntos entre os jogadores. Primeiro conjunto: Flor de Lótus e Fenrir.",
+  "authors": [
+    {
+      "name": "Pedro Tostes"
+    }
+  ],
+  "url": "https://github.com/pedronaraujo/dados-personalizados-city-of-mist",
+  "manifest": "https://github.com/pedronaraujo/dados-personalizados-city-of-mist/releases/latest/download/module.json",
+  "download": "https://github.com/pedronaraujo/dados-personalizados-city-of-mist/releases/download/v1.0.0/module.zip",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14"
+  },
+  "relationships": {
+    "requires": [
+      {
+        "id": "dice-so-nice",
+        "type": "module",
+        "compatibility": {
+          "minimum": "6.0.0",
+          "verified": "6.4.6"
+        }
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/main.mjs"
+  ],
+  "styles": [
+    "styles/main.css"
+  ],
+  "languages": [
+    {
+      "lang": "pt-BR",
+      "name": "Português (Brasil)",
+      "path": "lang/pt-BR.json"
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ]
+}
