@@ -1,0 +1,51 @@
+{
+  "COMDADOS": {
+    "menu": {
+      "name": "Dice sets",
+      "label": "Assign dice sets",
+      "hint": "Choose the dice, effects and sounds for each player and the MC."
+    },
+    "app": {
+      "title": "City of Mist Dice",
+      "intro": "Pick a set for each user. It overrides everything the user had in Dice So Nice (dice, special effects and character dice) and the dice Mist HUD picks by itself. On 2d6 rolls the first die is Logos and the second is Mythos. The buttons below roll a preview only you can see.",
+      "user": "User",
+      "set": "Set",
+      "none": "— Dice So Nice default —",
+      "remove": "Restore previous dice",
+      "gm": "MC",
+      "player": "Player",
+      "sucesso": "Success",
+      "falha": "Failure",
+      "critico": "Double 6",
+      "note": "The change applies from the next roll. Removing the set restores the dice and effects the user had before.",
+      "reapply": "Reapply the set",
+      "reapplyAll": "Reapply everyone's sets"
+    },
+    "notify": {
+      "applied": "{user} now uses the {kit} set.",
+      "removed": "{user} is back to their previous dice.",
+      "noDsn": "Dice So Nice is not active.",
+      "updateDsn": "City of Mist Dice: update Dice So Nice (version 6 or later).",
+      "reapplied": "Sets reapplied: {users}."
+    },
+    "colorset": "City of Mist (transparent)",
+    "settings": {
+      "efeitos": {
+        "name": "Result animations",
+        "hint": "Plays the success, failure and double 6 animations. This browser only."
+      },
+      "telaCheia": {
+        "name": "Full screen on double 6",
+        "hint": "Double 6 tears the whole screen, with flashes and shaking. Turn off if it bothers you or the computer is slow."
+      },
+      "sons": {
+        "name": "Animation sounds",
+        "hint": "This browser only."
+      },
+      "volume": {
+        "name": "Sound volume",
+        "hint": ""
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "COMDADOS": {
+    "menu": {
+      "name": "Conjuntos de dados",
+      "label": "Distribuir conjuntos",
+      "hint": "Escolha o conjunto de dados, efeitos e sons de cada jogador e do mestre."
+    },
+    "app": {
+      "title": "Dados de City of Mist",
+      "intro": "Escolha um conjunto para cada usuário. Ele passa por cima de tudo o que o usuário tinha no Dice So Nice (dados, efeitos especiais e dados do personagem) e dos dados que o Mist HUD escolhe sozinho. Nos testes de 2d6, o primeiro dado é o Logos e o segundo é o Mythos. Os botões abaixo jogam uma prévia só para você.",
+      "user": "Usuário",
+      "set": "Conjunto",
+      "none": "— Padrão do Dice So Nice —",
+      "remove": "Voltar aos dados anteriores",
+      "gm": "Mestre",
+      "player": "Jogador",
+      "sucesso": "Sucesso",
+      "falha": "Falha",
+      "critico": "6 e 6",
+      "note": "A troca vale a partir da próxima rolagem. Ao remover o conjunto, voltam os dados e os efeitos que o usuário tinha antes.",
+      "reapply": "Reaplicar o conjunto",
+      "reapplyAll": "Reaplicar os conjuntos de todos"
+    },
+    "notify": {
+      "applied": "{user} agora usa o conjunto {kit}.",
+      "removed": "{user} voltou aos dados anteriores.",
+      "noDsn": "O Dice So Nice não está ativo.",
+      "updateDsn": "Dados de City of Mist: atualize o Dice So Nice (versão 6 ou mais recente).",
+      "reapplied": "Conjuntos reaplicados: {users}."
+    },
+    "colorset": "City of Mist (transparente)",
+    "settings": {
+      "efeitos": {
+        "name": "Animações de resultado",
+        "hint": "Mostra as animações de sucesso, falha e 6 e 6. Vale só para este navegador."
+      },
+      "telaCheia": {
+        "name": "Tela cheia no 6 e 6",
+        "hint": "O 6 e 6 rasga a tela inteira, com clarões e tremor. Desligue se incomodar ou se o computador for lento."
+      },
+      "sons": {
+        "name": "Sons das animações",
+        "hint": "Vale só para este navegador."
+      },
+      "volume": {
+        "name": "Volume dos sons",
+        "hint": ""
+      }
+    }
+  }
+}
